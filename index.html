@@ -1,24 +1,413 @@
-<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><meta http-equiv="refresh" content="0; url=cuestionario.html"><title>Closer Search</title></head><body style="background:#060606"><a href="cuestionario.html" style="color:#C9A84C">Abrir diagnóstico</a>
-<!-- CS-PROTECT -->
-<style id="cs-protect">
-html,body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
-input,textarea,select,[contenteditable]{-webkit-user-select:text;user-select:text}
-#cs-wm{position:fixed;inset:0;z-index:2147483646;pointer-events:none;background-image:url("data:image/svg+xml;utf8,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='900'%20height='440'%3E%3Ctext%20x='450'%20y='225'%20text-anchor='middle'%20transform='rotate(-20%20450%20220)'%20font-family='Georgia,serif'%20font-size='15'%20letter-spacing='3'%20fill='%23C9A84C'%20fill-opacity='0.11'%3ECONFIDENCIAL%20·%20PREPARADO%20PARA%20PROMETEI%20·%20CLOSER%20SEARCH%3C/text%3E%3C/svg%3E");background-repeat:repeat}
-img{-webkit-user-drag:none;user-drag:none;pointer-events:none}
-@media print{body *{display:none!important}body:after{content:"Documento confidencial de Closer Search. No se permite su impresión.";display:block;padding:40px;font:16px Georgia,serif}}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#060606">
+<meta name="description" content="Proyecto de Closer Search para Prometei">
+<title>Prometei · Proyecto comercial · Closer Search</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 34'%3E%3Cpath d='M15 1 28.5 9v16L15 33 1.5 25V9Z' fill='%23060606' stroke='%23C9A84C' stroke-width='2'/%3E%3Cpath d='m9.5 17.5 4 4 7.5-8.5' fill='none' stroke='%23C9A84C' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--void:#060606;--void2:#0d0d0c;--card:#121211;--card2:#171715;--gold:#C9A84C;--gold2:#E3C77A;--goldd:rgba(201,168,76,.14);--ink:#EDEAE2;--dim:#a39e92;--dim2:#7d786d;--line:rgba(201,168,76,.18);--line2:rgba(237,234,226,.08);--r:14px}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;color-scheme:dark}
+body{margin:0;background:var(--void);color:var(--ink);font:17px/1.7 "DM Sans",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+p,li{text-align:justify;hyphens:none;-webkit-hyphens:none}
+a{color:var(--gold)}
+::selection{background:var(--gold);color:var(--void)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 clamp(20px,5vw,48px)}
+.serif{font-family:"Cormorant Garamond",Georgia,serif}
+.eyebrow{font-family:"Cinzel",serif;letter-spacing:.18em;font-size:12.5px;color:var(--gold);text-transform:uppercase}
+.gold{color:var(--gold)}
+/* nav */
+.nav{position:fixed;inset:0 0 auto 0;z-index:50;transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
+.nav.on{background:rgba(6,6,6,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-color:var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;height:68px}
+.logo{display:flex;align-items:center;gap:11px;text-decoration:none;color:var(--ink);font-family:"Cinzel",serif;letter-spacing:.06em;font-size:15px;white-space:nowrap}
+.logo b{color:var(--gold);font-weight:600}
+.links{display:flex;gap:22px;font-size:14px}
+.links a{color:var(--dim);text-decoration:none;transition:color .2s}
+.links a:hover,.links a.act{color:var(--gold)}
+.nav .cta-s{font-size:14px;padding:9px 16px;border:1px solid var(--gold);border-radius:40px;text-decoration:none;white-space:nowrap}
+.bar{position:absolute;left:0;bottom:-1px;height:2px;background:linear-gradient(90deg,var(--gold),var(--gold2));width:0}
+@media(max-width:980px){.links{display:none}}
+/* hero */
+.hero{min-height:100svh;display:grid;align-items:center;position:relative;overflow:hidden;padding:120px 0 80px}
+.hero::before{content:"";position:absolute;inset:-20%;background:radial-gradient(60% 50% at 75% 35%,rgba(201,168,76,.16),transparent 60%),radial-gradient(40% 40% at 10% 90%,rgba(201,168,76,.08),transparent 60%);pointer-events:none}
+.hero::after{content:"";position:absolute;inset:0;background-image:linear-gradient(var(--line2) 1px,transparent 1px),linear-gradient(90deg,var(--line2) 1px,transparent 1px);background-size:72px 72px;mask-image:radial-gradient(70% 60% at 60% 40%,#000,transparent);-webkit-mask-image:radial-gradient(70% 60% at 60% 40%,#000,transparent);pointer-events:none;opacity:.6}
+.hero .wrap{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,.65fr);gap:40px;align-items:center}
+.hero h1{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;font-size:clamp(46px,8vw,104px);line-height:.95;margin:22px 0 18px;letter-spacing:-.01em;text-wrap:balance}
+.hero h1 em{font-style:italic;color:var(--gold);font-weight:500}
+.hero .lead{font-size:clamp(18px,2vw,21px);color:#cfcabe;max-width:58ch;margin:0}
+.meta{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:34px;font-size:14px;color:var(--dim)}
+.meta b{display:block;color:var(--ink);font-weight:500;font-size:15px}
+.seal{width:min(100%,360px);justify-self:center;aspect-ratio:1}
+.seal path{stroke-dasharray:420;stroke-dashoffset:420;animation:draw 2.4s .3s cubic-bezier(.6,0,.2,1) forwards}
+.seal .ck{stroke-dasharray:60;stroke-dashoffset:60;animation:draw 1s 2.1s ease forwards}
+.seal circle{animation:spin 60s linear infinite;transform-origin:50% 50%}
+@keyframes draw{to{stroke-dashoffset:0}}@keyframes spin{to{transform:rotate(360deg)}}
+.scroll{position:absolute;bottom:28px;left:50%;transform:translateX(-50%);font-size:12px;letter-spacing:.2em;color:var(--dim2);z-index:1;text-transform:uppercase}
+@media(max-width:860px){.hero .wrap{grid-template-columns:1fr}.seal{width:200px;order:-1;justify-self:start}}
+/* sections */
+.sec{padding:clamp(80px,11vw,140px) 0;border-top:1px solid var(--line2);position:relative}
+.sec.alt{background:var(--void2)}
+.head{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,5vw,72px);align-items:end;margin-bottom:clamp(36px,5vw,60px)}
+.head h2{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;font-size:clamp(36px,5vw,62px);line-height:1;margin:14px 0 0;text-wrap:balance}
+.head p{margin:0;color:#cfcabe;font-size:18px}
+.num{font-family:"Cinzel",serif;color:var(--gold);font-size:13px;letter-spacing:.2em}
+@media(max-width:860px){.head{grid-template-columns:1fr}}
+/* kpis */
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.kpi{background:var(--void);padding:30px 26px}
+.kpi b{display:block;font-family:"Cormorant Garamond",serif;font-weight:600;font-size:clamp(44px,5vw,64px);line-height:1;color:var(--gold);font-variant-numeric:tabular-nums}
+.kpi span{display:block;margin-top:10px;color:var(--dim);font-size:15px;line-height:1.45;text-align:left}
+@media(max-width:860px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.insights{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:22px}
+.ins{border-left:2px solid var(--gold);padding:4px 0 4px 20px}
+.ins p{margin:0}
+@media(max-width:860px){.insights{grid-template-columns:1fr}}
+/* two col */
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:start}
+@media(max-width:860px){.two{grid-template-columns:1fr}}
+.two p:first-child{margin-top:0}
+.pillars{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.pill{background:var(--card);border:1px solid var(--line2);border-radius:var(--r);padding:22px}
+.pill b{font-family:"Cormorant Garamond",serif;font-size:26px;font-weight:600;color:var(--gold);display:block;line-height:1.1}
+.pill span{color:var(--dim);font-size:15px;display:block;margin-top:6px;line-height:1.5;text-align:left}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.chip{border:1px solid var(--line);border-radius:40px;padding:7px 15px;font-size:14px;color:#d8d3c6;background:rgba(201,168,76,.05)}
+/* evolution */
+.evo{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;position:relative;margin-bottom:56px}
+.evo::before{content:"";position:absolute;left:0;right:0;top:9px;height:1px;background:linear-gradient(90deg,var(--line),var(--gold),var(--line))}
+.evo div{padding:34px 20px 0 0;position:relative}
+.evo div::before{content:"";position:absolute;top:3px;left:0;width:13px;height:13px;border-radius:50%;background:var(--void2);border:2px solid var(--gold)}
+.evo b{font-family:"Cormorant Garamond",serif;font-size:30px;color:var(--gold);font-weight:600;display:block;line-height:1}
+.evo span{display:block;color:#cfcabe;font-size:15px;margin-top:8px;line-height:1.5;text-align:left}
+@media(max-width:860px){.evo{grid-template-columns:1fr 1fr;row-gap:24px}.evo::before{display:none}}
+.stairs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;align-items:end}
+.step{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line2);border-top:2px solid var(--gold);border-radius:10px 10px 4px 4px;padding:18px 16px;display:flex;flex-direction:column;justify-content:flex-end}
+.step:nth-child(1){min-height:150px}.step:nth-child(2){min-height:190px}.step:nth-child(3){min-height:230px}.step:nth-child(4){min-height:270px}.step:nth-child(5){min-height:310px}.step:nth-child(6){min-height:350px;background:linear-gradient(180deg,rgba(201,168,76,.22),var(--card));border-color:var(--line)}
+.step i{font-style:normal;font-family:"Cinzel",serif;font-size:11px;letter-spacing:.15em;color:var(--dim2)}
+.step b{display:block;font-size:16px;line-height:1.3;margin:6px 0}
+.step em{font-style:normal;font-family:"Cormorant Garamond",serif;font-size:26px;color:var(--gold);font-weight:600;line-height:1}
+.step small{display:block;color:var(--dim);font-size:13px;margin-top:8px;line-height:1.4}
+@media(max-width:980px){.stairs{grid-template-columns:repeat(3,minmax(0,1fr))}.step{min-height:0!important}}
+@media(max-width:560px){.stairs{grid-template-columns:1fr 1fr}}
+.foot{font-size:14px;color:var(--dim2);margin-top:18px}
+/* cards */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line2);border-radius:var(--r);padding:26px;transition:border-color .3s,transform .3s}
+.card:hover{border-color:var(--line);transform:translateY(-3px)}
+.card .ic{width:42px;height:42px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;color:var(--gold);margin-bottom:18px}
+.card h3{font-family:"Cormorant Garamond",serif;font-size:26px;font-weight:600;margin:0 0 8px;line-height:1.1}
+.card p{margin:0;color:#cfcabe;font-size:15.5px}
+.card .big{font-family:"Cormorant Garamond",serif;font-size:44px;color:var(--gold);line-height:1;display:block;margin-bottom:8px}
+/* funnel */
+.funnel{display:grid;gap:10px;margin-top:8px}
+.fn{display:grid;grid-template-columns:150px minmax(0,1fr);gap:18px;align-items:center}
+.fn span{font-size:14px;color:var(--dim);text-align:right}
+.fn i{display:block;height:46px;border-radius:6px;background:linear-gradient(90deg,var(--gold),rgba(201,168,76,.45));position:relative}
+.fn i.leak{background:repeating-linear-gradient(135deg,rgba(201,168,76,.32) 0 8px,rgba(201,168,76,.12) 8px 16px);border:1px dashed var(--gold)}
+.fn i em{position:absolute;right:12px;top:50%;transform:translateY(-50%);font-style:normal;font-size:13px;color:var(--void);font-weight:600}
+.fn i.leak em{color:var(--gold2)}
+@media(max-width:560px){.fn{grid-template-columns:1fr;gap:6px}.fn span{text-align:left}}
+.list{list-style:none;padding:0;margin:0;display:grid;gap:14px}
+.list li{padding-left:30px;position:relative}
+.list li::before{content:"";position:absolute;left:0;top:.62em;width:14px;height:1px;background:var(--gold)}
+.vs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+.vs>div{border-radius:var(--r);padding:30px;background:var(--card);border:1px solid var(--line2)}
+.vs>div.warn{border-color:var(--line);background:linear-gradient(160deg,rgba(201,168,76,.1),var(--card) 55%)}
+.vs h3{font-family:"Cormorant Garamond",serif;font-size:28px;margin:0 0 18px;font-weight:600}
+@media(max-width:860px){.vs{grid-template-columns:1fr}}
+.qs{counter-reset:q;display:grid;gap:12px;margin-top:22px}
+.qs li{list-style:none;counter-increment:q;padding:18px 20px 18px 64px;position:relative;background:var(--void);border:1px solid var(--line2);border-radius:10px}
+.qs li::before{content:"0" counter(q);position:absolute;left:20px;top:16px;font-family:"Cinzel",serif;color:var(--gold);font-size:15px}
+.qs b{display:block;margin-bottom:2px}
+/* fronts */
+.fronts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.front{border:1px solid var(--line2);border-radius:var(--r);padding:34px;background:var(--card);position:relative;overflow:hidden}
+.front::after{content:attr(data-n);position:absolute;right:20px;top:-8px;font-family:"Cormorant Garamond",serif;font-size:120px;color:rgba(201,168,76,.07);font-weight:600;line-height:1}
+.front h3{font-family:"Cormorant Garamond",serif;font-size:30px;margin:0 0 10px;font-weight:600;position:relative;z-index:1}
+.front p{margin:0;color:#cfcabe;position:relative;z-index:1}
+.front .tag{display:inline-block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin-bottom:14px;font-family:"Cinzel",serif}
+@media(max-width:860px){.fronts{grid-template-columns:1fr}}
+.care{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:40px}
+.care div{border-top:1px solid var(--gold);padding-top:16px}
+.care b{display:block;font-size:16px;margin-bottom:6px}
+.care p{margin:0;font-size:15px;color:var(--dim)}
+@media(max-width:860px){.care{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.care{grid-template-columns:1fr}}
+/* flow to guide */
+.flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-bottom:48px}
+.fl{padding:26px 24px;border:1px solid var(--line2);background:var(--card);position:relative}
+.fl:first-child{border-radius:var(--r) 0 0 var(--r)}.fl:last-child{border-radius:0 var(--r) var(--r) 0;background:linear-gradient(160deg,rgba(201,168,76,.16),var(--card) 60%);border-color:var(--line)}
+.fl+.fl{border-left:0}
+.fl i{font-style:normal;font-family:"Cinzel",serif;font-size:12px;letter-spacing:.15em;color:var(--gold)}
+.fl b{display:block;font-family:"Cormorant Garamond",serif;font-size:25px;font-weight:600;margin:8px 0 6px;line-height:1.1}
+.fl span{color:var(--dim);font-size:14.5px;line-height:1.5;display:block;text-align:left}
+@media(max-width:860px){.flow{grid-template-columns:1fr 1fr}.fl{border-radius:0!important;border-left:1px solid var(--line2)!important}}
+.window{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#0a0a09;box-shadow:0 40px 120px -40px rgba(201,168,76,.25)}
+.wbar{display:flex;align-items:center;gap:8px;padding:12px 16px;border-bottom:1px solid var(--line2);background:#0f0f0e}
+.wbar i{width:10px;height:10px;border-radius:50%;background:#2a2926}
+.wbar span{margin-left:10px;font-size:13px;color:var(--dim)}
+.wtabs{display:flex;gap:6px;padding:12px 14px;border-bottom:1px solid var(--line2);overflow-x:auto;scrollbar-width:none}
+.wtabs button{flex:none;border:1px solid var(--line);background:transparent;color:#d8d3c6;border-radius:40px;padding:7px 14px;font:500 13px "DM Sans",sans-serif;cursor:pointer}
+.wtabs button.on{background:var(--gold);color:var(--void);border-color:var(--gold)}
+.wtabs button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.wbody{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);min-height:300px}
+.wmain{padding:28px;border-right:1px solid var(--line2)}
+.wmain .lbl{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);font-family:"Cinzel",serif}
+.wmain h4{font-family:"Cormorant Garamond",serif;font-size:clamp(22px,2.4vw,28px);font-weight:500;line-height:1.3;margin:10px 0 18px;text-align:left}
+.wmain .src{font-size:13px;color:var(--dim2);margin-top:18px;text-align:left}
+.ans{display:grid;gap:8px}
+.ans span{border:1px solid var(--line2);border-radius:8px;padding:10px 14px;font-size:14.5px;color:#d8d3c6}
+.wside{padding:24px;font-size:14px;color:var(--dim)}
+.wside b{display:block;color:var(--ink);font-size:14px;margin:14px 0 4px}
+.wside b:first-child{margin-top:0}
+@media(max-width:760px){.wbody{grid-template-columns:1fr}.wmain{border-right:0;border-bottom:1px solid var(--line2)}}
+/* timeline */
+.tl{display:grid;gap:0;border-left:1px solid var(--line);margin-left:8px}
+.tl div{padding:0 0 34px 34px;position:relative}
+.tl div::before{content:"";position:absolute;left:-7px;top:6px;width:13px;height:13px;border-radius:50%;background:var(--void);border:2px solid var(--gold)}
+.tl i{font-style:normal;font-family:"Cinzel",serif;font-size:12px;letter-spacing:.15em;color:var(--gold)}
+.tl b{display:block;font-family:"Cormorant Garamond",serif;font-size:26px;font-weight:600;margin:4px 0;line-height:1.15}
+.tl p{margin:0;color:#cfcabe}
+.money{margin-top:36px;padding:28px 30px;border:1px solid var(--line);border-radius:var(--r);background:linear-gradient(120deg,rgba(201,168,76,.12),transparent 70%);display:flex;gap:22px;align-items:center}
+.money b{font-family:"Cormorant Garamond",serif;font-size:34px;color:var(--gold);line-height:1;white-space:nowrap}
+.money p{margin:0}
+@media(max-width:560px){.money{flex-direction:column;align-items:flex-start}}
+/* final */
+.final{text-align:center;padding:clamp(100px,14vw,170px) 0;position:relative;overflow:hidden;border-top:1px solid var(--line2)}
+.final::before{content:"";position:absolute;inset:0;background:radial-gradient(50% 60% at 50% 100%,rgba(201,168,76,.2),transparent 70%)}
+.final .wrap{position:relative}
+.final h2{font-family:"Cormorant Garamond",serif;font-weight:600;font-size:clamp(40px,6vw,76px);line-height:1;margin:16px auto 20px;max-width:16ch;text-wrap:balance}
+.final p{max-width:62ch;margin:0 auto;color:#cfcabe;text-align:center}
+.btn{display:inline-flex;align-items:center;gap:12px;min-height:56px;padding:16px 30px;border-radius:60px;background:var(--gold);color:var(--void);font-weight:600;font-size:16px;text-decoration:none;border:0;cursor:pointer;transition:background .2s,transform .2s;font-family:"DM Sans",sans-serif}
+.btn:hover{background:var(--gold2);transform:translateY(-2px)}
+.btn.ghost{background:transparent;color:var(--gold);border:1px solid var(--gold)}
+.btn.ghost:hover{background:rgba(201,168,76,.1)}
+.btn:focus-visible,.cta-s:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.final .btn{margin-top:38px}
+.sign{border-top:1px solid var(--line2);padding:48px 0 56px}
+.sign .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:24px;align-items:flex-end}
+.sign .n{font-family:"Cormorant Garamond",serif;font-size:30px;font-weight:600;line-height:1.1}
+.sign .r{color:var(--dim);font-size:14.5px}
+/* reveal */
+.rv{opacity:0;transform:translateY(26px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+.no-js .rv{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}.seal path,.seal .ck{stroke-dashoffset:0}}
+
+/* secciones desplegables */
+.sec.fold{padding:clamp(30px,4vw,52px) 0}
+.sec.fold .head{cursor:pointer;margin-bottom:0;position:relative;padding-right:70px}
+.sec.fold .head:hover h2{color:var(--gold2)}
+.sec.fold .head:focus-visible{outline:2px solid var(--gold);outline-offset:6px;border-radius:8px}
+.sec.fold .tg{position:absolute;right:0;top:50%;transform:translateY(-50%);width:48px;height:48px;border-radius:50%;border:1px solid var(--gold);color:var(--gold);display:flex;align-items:center;justify-content:center;font-size:26px;line-height:1;transition:.25s}
+.sec.fold.open .tg{transform:translateY(-50%) rotate(45deg);background:var(--gold);color:var(--void)}
+.sec.fold .body{display:none;margin-top:clamp(30px,4vw,50px)}
+.sec.fold.open .body{display:block}
+.sec.fold .head p{font-size:16.5px}
+.sec.fold .head{align-items:center}.sec.fold .head h2{font-size:clamp(26px,3vw,38px);margin-top:8px}.sec.fold.open .head h2{font-size:clamp(32px,4vw,50px)}
+@media(max-width:860px){.sec.fold .tg{top:auto;bottom:0;transform:none}.sec.fold.open .tg{transform:rotate(45deg)}}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
+.btn.s{min-height:46px;padding:10px 20px;font-size:14.5px}
+/* navegación con menús desplegables */
+.links{align-items:center;gap:6px}
+.ndd{position:relative}
+.ndd-b{background:none;border:0;color:var(--dim);font:500 14px "DM Sans",sans-serif;padding:8px 12px;border-radius:40px;cursor:pointer;display:flex;align-items:center;gap:6px}
+.ndd-b:hover,.ndd.open .ndd-b{color:var(--ink)}
+.ndd .caret{font-size:11px;transition:.2s}.ndd.open .caret{transform:rotate(180deg)}
+.ndd-m{display:none;position:absolute;left:0;top:calc(100% + 10px);min-width:260px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px;box-shadow:0 18px 40px rgba(0,0,0,.6);z-index:60}
+.ndd.open .ndd-m{display:block}
+.ndd-m a{display:flex;gap:10px;align-items:baseline;padding:10px 12px;border-radius:9px;color:#d8d3c6!important;text-decoration:none;font-size:14.5px}
+.ndd-m a i{font-style:normal;font-family:"Cinzel",serif;color:var(--gold);font-size:11.5px;min-width:20px}
+.ndd-m a:hover{background:var(--goldd);color:var(--gold)!important}
+.burger{display:none;background:none;border:1px solid var(--line);border-radius:10px;color:var(--gold);width:44px;height:44px;font-size:20px;cursor:pointer}
+@media(max-width:980px){.burger{display:block}.nav .cta-s{display:none}.links{display:none;position:absolute;top:68px;left:0;right:0;flex-direction:column;align-items:stretch;background:rgba(6,6,6,.97);border-bottom:1px solid var(--line);padding:10px 20px 18px;max-height:calc(100vh - 68px);overflow:auto}.links.open{display:flex}.ndd-b{width:100%;justify-content:space-between;padding:12px 6px;font-size:15.5px}.ndd-m{position:static;box-shadow:none;border:0;background:none;padding:0 0 6px 6px;min-width:0}}
+@media print{.nav,.tg,.btns,.burger{display:none!important}.sec.fold .body{display:block!important}.rv{opacity:1!important;transform:none!important}}
+/* ajustes */
+.hero h1{font-size:clamp(46px,7vw,92px)}
+.hero h1 em{display:block;font-size:.6em;line-height:1.08;margin-top:.18em}
+.head{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr)}
+.head h2{font-size:clamp(34px,4.4vw,56px)}
+.kpi b{white-space:nowrap;font-size:clamp(38px,4.2vw,58px)}
+.money b{flex:none;white-space:nowrap}
+#captacion .grid,#sistema .grid,#trabajo .grid,#fuera .grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))}
+.care{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 36px}
+@media(max-width:560px){.care{grid-template-columns:1fr}}
+.step small,.fl span,.evo span,.kpi span,.pill span{text-align:left}
+
+
+.links-l{display:grid;gap:10px;margin:14px 0 0;padding:0;list-style:none}
+.links-l li{display:flex;justify-content:space-between;gap:14px;align-items:baseline;border-bottom:1px solid var(--line2);padding:0 0 10px;text-align:left}
+@media(max-width:600px){.links-l li{flex-wrap:wrap}.links-l a{white-space:normal}}
+.links-l li:last-child{border-bottom:0;padding-bottom:0}
+.links-l a{color:var(--gold);text-decoration:none;font-weight:500;white-space:nowrap}
+.links-l a:hover{text-decoration:underline}
+.links-l span{color:#d8d3c6}
+.pct{font-family:"Cormorant Garamond",serif;font-size:46px;color:var(--gold);line-height:1;display:block;margin-bottom:8px}
+#material .grid,#vemos .grid.leaks{grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))}
+.who{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:14px}
+.who div{border:1px solid var(--line2);border-radius:var(--r);padding:18px 20px;background:var(--card)}
+.who b{display:block;font-family:"Cinzel",serif;font-size:13px;letter-spacing:.12em;color:var(--gold);margin-bottom:6px;text-transform:uppercase}
+.who p{margin:0;font-size:15px}
 </style>
-<div id="cs-wm" aria-hidden="true"></div>
-<script>
-(function(){
- var ok=function(e){var t=e.target;return t&&(t.closest&&t.closest('input,textarea,select,[contenteditable]'));};
- ['copy','cut','dragstart','selectstart'].forEach(function(ev){document.addEventListener(ev,function(e){if(!ok(e))e.preventDefault();},true);});
- document.addEventListener('contextmenu',function(e){e.preventDefault();},true);
- document.addEventListener('keydown',function(e){var k=(e.key||'').toLowerCase(),m=e.ctrlKey||e.metaKey;
-  if(k==='f12'||(m&&e.shiftKey&&['i','j','c'].indexOf(k)>-1)||(m&&['u','s','p'].indexOf(k)>-1)||(m&&['c','x','a'].indexOf(k)>-1&&!ok(e))){e.preventDefault();e.stopPropagation();}
- },true);
- window.addEventListener('beforeprint',function(){document.body.style.visibility='hidden';});
- window.addEventListener('afterprint',function(){document.body.style.visibility='';});
+<style>
+.tscroll{overflow-x:auto}
+.tbl{width:100%;border-collapse:collapse;font-size:15.5px;border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.tbl th{font-family:"Cinzel",serif;font-weight:500;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);text-align:left;padding:16px 18px;background:var(--card2);border-bottom:1px solid var(--line)}
+.tbl td{padding:16px 18px;border-bottom:1px solid var(--line2);vertical-align:top;color:#d8d3c6;text-align:left}
+.tbl td:first-child{color:var(--ink);font-weight:500}
+.tbl tr:last-child td{border-bottom:0}
+.tbl b{color:var(--gold);font-weight:500}
+@media(max-width:700px){.tbl thead{display:none}.tbl tr{display:grid;padding:12px 0;border-bottom:1px solid var(--line2)}.tbl td{border:0;padding:4px 18px}.tbl td::before{content:attr(data-l);display:block;font-family:"Cinzel",serif;font-size:11px;letter-spacing:.12em;color:var(--gold);text-transform:uppercase}}
+.mix{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.mix button{background:transparent;border:1px solid var(--line);color:#d8d3c6;border-radius:40px;padding:9px 14px;font:500 13.5px "DM Sans",sans-serif;cursor:pointer;min-height:40px}.mix button:hover{border-color:var(--gold);color:var(--gold)}
+.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.sl{display:grid;gap:22px}
+.sl label{display:flex;justify-content:space-between;gap:12px;font-size:15px;color:#d8d3c6;margin-bottom:8px}
+.sl label b{color:var(--gold);font-weight:600;font-variant-numeric:tabular-nums}
+.sl input[type=range]{width:100%;accent-color:var(--gold);height:28px}
+.res{display:grid;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.res div{background:var(--void);padding:22px 24px;display:flex;justify-content:space-between;align-items:baseline;gap:16px}
+.res span{color:var(--dim);font-size:15px}
+.res b{font-family:"Cormorant Garamond",serif;font-size:clamp(30px,3.4vw,44px);color:var(--gold);font-weight:600;line-height:1;font-variant-numeric:tabular-nums;white-space:nowrap}
+.res .hl{background:linear-gradient(120deg,rgba(201,168,76,.16),var(--void) 70%)}
+@media(max-width:860px){.calc{grid-template-columns:1fr}}
+.week{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.week div{background:var(--card);border:1px solid var(--line2);border-top:2px solid var(--gold);border-radius:10px;padding:18px 16px}
+.week i{font-style:normal;font-family:"Cinzel",serif;font-size:12px;letter-spacing:.14em;color:var(--gold)}
+.week b{display:block;font-size:16px;margin:8px 0 6px;line-height:1.3}
+.week span{display:block;color:var(--dim);font-size:14px;line-height:1.5;text-align:left}
+@media(max-width:980px){.week{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.week{grid-template-columns:1fr}}
+.sub{font-family:"Cormorant Garamond",serif;font-size:clamp(28px,3vw,36px);font-weight:600;margin:64px 0 22px;line-height:1.1}
+</style>
+<style>
+.pgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:16px;align-items:start}
+.pc{background:var(--card);border:1px solid var(--line2);border-radius:var(--r);padding:22px 24px;display:flex;flex-direction:column;gap:14px}
+.pt{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.pn{font-family:"Cormorant Garamond",serif;font-size:30px;font-weight:600;line-height:1}
+.pm{color:var(--dim);font-size:14px;margin-top:6px}
+.ps{flex:none;text-align:center;border:1px solid var(--gold);border-radius:12px;padding:6px 12px;min-width:66px}
+.ps b{display:block;font-family:"Cormorant Garamond",serif;font-size:28px;color:var(--gold);line-height:1}
+.ps small{font-size:11px;color:var(--dim2);letter-spacing:.1em}
+.ptags{display:flex;flex-wrap:wrap;gap:6px}
+.ptags span{font-size:13px;border:1px solid var(--line);border-radius:40px;padding:4px 12px;color:#d8d3c6;background:rgba(201,168,76,.05)}
+.pc details summary{cursor:pointer;color:var(--gold);font-size:14.5px;font-weight:500;list-style:none;display:flex;justify-content:space-between;border-top:1px solid var(--line2);padding-top:12px}
+.pc details summary::after{content:"+";font-size:20px;line-height:1}
+.pc details[open] summary::after{content:"–"}
+.pc details>div{padding-top:12px}
+.pc details p{margin:0 0 10px;font-size:15px}
+.pc details p b{display:block;font-family:"Cinzel",serif;font-size:11.5px;letter-spacing:.14em;color:var(--gold);font-weight:500;margin-bottom:2px}
+.pc details .list{gap:6px;margin-bottom:12px;font-size:15px}
+.pc .pv{color:var(--dim);border-top:1px dashed var(--line2);padding-top:10px;font-size:14.5px}
+.tz{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px}
+.tz span{border:1px solid var(--line);border-radius:40px;padding:5px 14px;font-size:13.5px;color:var(--dim)}
+</style>
+<style>
+body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+input,textarea{-webkit-user-select:text;user-select:text}
+.wm{position:fixed;inset:0;z-index:40;pointer-events:none;background-repeat:repeat}
+.shield{position:fixed;inset:0;z-index:9999;background:#060606;display:none;align-items:center;justify-content:center;text-align:center;padding:24px;font-family:"Cinzel",Georgia,serif;letter-spacing:.16em;color:#C9A84C;font-size:15px}
+body.hid .shield{display:flex}
+body.hid>*:not(.shield){filter:blur(18px)}
+@media print{body *{display:none!important}body::after{content:"Documento confidencial de Closer Search. No está permitida su impresión.";display:block!important;color:#000;font:16px Georgia,serif;padding:40px}}
+</style>
+<style>.fn.wide{grid-template-columns:190px minmax(0,1fr)}.hero h1 em{font-size:.5em}.hero h1{margin-bottom:22px}@media(max-width:560px){.fn.wide{grid-template-columns:1fr}}.front::after{z-index:0}.front h3{line-height:1.15}.sec.fold .head h2{line-height:1.08}.flow{margin-bottom:28px}.fronts+.sub{margin-top:64px}@media(max-width:700px){.hero h1{font-size:54px}}@media(max-width:860px){.head{grid-template-columns:1fr;gap:16px}.sec.fold .head p{padding-right:8px}}#equipo .grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))}</style><nav class="nav" id="nav"><div class="wrap"><a class="logo" href="#top"><svg width="26" height="30" viewBox="0 0 30 34" aria-hidden="true"><path d="M15 1 28.5 9v16L15 33 1.5 25V9Z" fill="none" stroke="#C9A84C" stroke-width="1.6"/><path d="m9.5 17.5 4 4 7.5-8.5" fill="none" stroke="#C9A84C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>CLOSER <b>SEARCH</b></span></a><div class="links" id="links"><div class="ndd"><button type="button" class="ndd-b">Tu proyecto <span class="caret">▾</span></button><div class="ndd-m"><a href="#resumen"><i>01</i>En resumen</a><a href="#situacion"><i>02</i>Lo que has construido</a><a href="#fugas"><i>03</i>Lo que hay sobre la mesa</a><a href="#mejoras"><i>11</i>Cinco mejoras para esta semana</a></div></div><div class="ndd"><button type="button" class="ndd-b">La solución <span class="caret">▾</span></button><div class="ndd-m"><a href="#vias"><i>04</i>Las dos vías</a><a href="#oferta"><i>05</i>El closer que buscas</a><a href="#equipo"><i>06</i>El equipo, dimensionado</a><a href="#numeros"><i>07</i>Dimensiona tu equipo</a><a href="#sistema"><i>08</i>La mesa de cierre</a></div></div><div class="ndd"><button type="button" class="ndd-b">Closer Search <span class="caret">▾</span></button><div class="ndd-m"><a href="#direccion"><i>09</i>La dirección</a><a href="#plan"><i>10</i>Plan de 90 días</a><a href="#condiciones"><i>12</i>Condiciones</a><a href="#confirmar"><i>13</i>Lo que falta por confirmar</a><a href="#despues"><i>14</i>Lo que viene después</a></div></div></div><button class="burger" type="button" id="burger" aria-label="Abrir el menú" aria-expanded="false">☰</button><a class="cta-s" href="cuestionario.html">Cuestionario</a></div><i class="bar" id="bar"></i></nav><header class="hero" id="top"><div class="wrap"><div><div class="eyebrow">Proyecto comercial · Diciembre 2026</div><h1>Prometei<br><em>tú creas las señales, nosotros las convertimos en clientes</em></h1><p class="lead">Dos vías abiertas a la vez. Una para cerrar las reuniones que ya tienes y otra para llevar a la agenda a quienes te piden algo en LinkedIn. ARGOS detecta, las personas convencen y Closer Search dirige.</p><div class="meta"><div>Para<b>Albert Gonzalez</b></div><div>Preparado por<b>Closer Search</b></div><div>Punto de partida<b>Nuestra llamada, tu web y 52 publicaciones</b></div><div>Siguiente paso<b>Cuestionario de ajuste</b></div></div></div><svg class="seal" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="94" fill="none" stroke="rgba(201,168,76,.25)" stroke-width="1" stroke-dasharray="2 6"/><path d="M100 22 168 61v78l-68 39-68-39V61Z" fill="none" stroke="#C9A84C" stroke-width="2.2"/><path d="M100 44 148 72v56l-48 28-48-28V72Z" fill="none" stroke="rgba(201,168,76,.4)" stroke-width="1"/><path class="ck" d="m76 102 17 17 32-36" fill="none" stroke="#E3C77A" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="scroll">Desliza</div></header><section class="sec" id="resumen"><div class="wrap"><div class="head rv"><div><div class="num">01 · En resumen</div><h2>Dos vías de venta abiertas a la vez, con un solo equipo</h2></div><p>Creaste ARGOS porque tú eras el cuello de botella de las conversaciones. Funcionó, y el cuello de botella se ha movido a la mesa de cierre. Nuestra propuesta es abrir dos vías a la vez y poner a personas justo donde ARGOS no llega.</p></div><div class="fronts"><div class="front rv" data-n="1"><span class="tag">Vía 1 · Los que agendan</span><h3>Cerrar lo que ya tienes</h3><p>Un closer dedicado asume las 30 reuniones, recupera las que no compraron y trabaja para pasar del 10 al 30 % de cierre.</p></div><div class="front rv" data-n="2"><span class="tag">Vía 2 · Los que comentan</span><h3>Convertir señales en reuniones</h3><p>ARGOS detecta y ordena las señales. Un SDR conversa con quien muestra intención real, lo cualifica y lo lleva a la agenda.</p></div></div><div style="height:22px"></div><div class="kpis rv"><div class="kpi"><b>30</b><span>reuniones al mes en la vía 1</span></div><div class="kpi"><b>3.676</b><span>comentarios en tus cuatro recursos más comentados, el origen de la vía 2</span></div><div class="kpi"><b>2</b><span>personas para arrancar, un closer y un SDR</span></div><div class="kpi"><b>0 €</b><span>de coste hasta la primera venta</span></div></div><div class="money rv"><b>Y tú</b><p>Vuelves al producto y al contenido, que es donde Prometei gana. Closer Search selecciona, forma y dirige al equipo, y te informa cada semana.</p></div></div></section>
+<section class="sec alt" id="situacion"><div class="wrap"><div class="head rv"><div><div class="num">02 · Tu proyecto</div><h2>Has construido lo que a casi todos les falta, atención que se repite</h2></div><p>Hemos estudiado tu web, tu perfil y tus últimas 52 publicaciones como lo haría un cliente que te descubre hoy. Esto es lo que ya tienes a favor.</p></div><div class="kpis rv"><div class="kpi"><b>34.042</b><span>seguidores en LinkedIn a 17 de diciembre</span></div><div class="kpi"><b>40</b><span>llamadas en 30 días agendadas con ARGOS, según tu publicación</span></div><div class="kpi"><b>15 días</b><span>para implantar APOLO, sin mensualidad después</span></div><div class="kpi"><b>30.000 €</b><span>facturados en dos meses, vendiendo tú solo</span></div></div><div class="two" style="margin-top:36px"><div class="rv"><p style="margin-top:0">Prometei nace de Sfera. Estudiaste LinkedIn para hacer crecer un proyecto y acabaste con un método que funciona primero en tu propia cuenta. Ahora lo implantas en empresas B2B y marcas personales, con Marcos en la tecnología y tú en todo lo demás.</p><p>Tienes además algo poco habitual, una promesa honesta. Dices a tus clientes que el trabajo está bien hecho cuando dejan de necesitarte. Es un argumento de cierre muy potente, y el equipo tiene que saber usarlo.</p></div><div class="pillars rv"><div class="pill"><b>1.445 €</b><span>Formación, cerca de un 25 % del servicio y puerta de entrada</span></div><div class="pill"><b>2.890 €</b><span>Importe mínimo del servicio completo</span></div><div class="pill"><b>ARGOS</b><span>Tu agente para conversaciones, seguimiento y agenda en LinkedIn</span></div><div class="pill"><b>Radiografía</b><span>36 preguntas, 12 zonas y una puntuación sobre 100</span></div></div></div></div></section>
+<section class="sec" id="fugas"><div class="wrap"><div class="head rv"><div><div class="num">03 · Lo que hay sobre la mesa</div><h2>La demanda ya la has creado, falta atenderla</h2></div><p>Tu contenido hace el trabajo más difícil, que es conseguir que la gente pida algo en público. Estos son los datos que cualquiera puede ver.</p></div><h3 class="sub rv" style="margin-top:0">Tus cuatro recursos más comentados</h3><div class="funnel rv" aria-label="Comentarios por publicación"><div class="fn wide"><span>Claude Code Sales</span><i style="width:100%"><em>1.481</em></i></div><div class="fn wide"><span>Radiografía de perfil</span><i style="width:59%"><em>879</em></i></div><div class="fn wide"><span>ARGOS</span><i style="width:49%"><em>732</em></i></div><div class="fn wide"><span>Agente outbound</span><i style="width:39%"><em>584</em></i></div></div><p class="foot rv">Comentarios visibles en LinkedIn el 17 de diciembre de 2026, incluidas las respuestas. Suman 3.676 y las cuatro publicaciones son de los dos últimos meses. El resto de tus publicaciones recientes se mueve casi siempre por debajo de 50.</p><div class="two" style="margin-top:40px"><div class="rv"><h3 class="sub" style="margin-top:0">Fuga 1, la mesa de cierre</h3><p>Nos hablaste de unas 30 reuniones al mes y de un cierre del 10 %. Unas 27 personas hablan contigo cada mes y se van sin comprar. Lo explicas por falta de energía, al llevar a la vez contenido, producto y llamadas.</p></div><div class="rv"><h3 class="sub" style="margin-top:0">Fuga 2, las señales</h3><p>De quienes piden un recurso, unos 3.000 a 4.000 al mes según tus cifras, un 30 % deja sus datos. Tú mismo reconoces que solo recoges una parte. Y la Radiografía, que atrajo 879 comentarios, se usa sin registro, así que muchas de esas personas no dejan rastro.</p></div></div><div class="money rv"><b>1 de cada 100</b><p>Con las cifras que nos diste, si comprara solo una de cada cien personas que piden un recurso, serían entre 30 y 40 ventas al mes. Con un importe de 2.890 €, de 86.700 a 115.600 €. Es una cuenta para ver el tamaño de la oportunidad, no una previsión.</p></div><h3 class="sub rv">Por qué una sola vía se queda corta</h3><div class="tscroll rv"><table class="tbl"><thead><tr><th>Solo con las 30 reuniones</th><th>Ventas al mes</th><th>Facturación con 2.890 €</th></tr></thead><tbody><tr><td data-l="Solo con las 30 reuniones">Hoy, 10 %</td><td data-l="Ventas al mes">3</td><td data-l="Facturación con 2.890 €">8.670 €</td></tr><tr><td data-l="Solo con las 30 reuniones">Con un 20 %</td><td data-l="Ventas al mes">6</td><td data-l="Facturación con 2.890 €">17.340 €</td></tr><tr><td data-l="Solo con las 30 reuniones"><b>Con un 30 %, tu objetivo</b></td><td data-l="Ventas al mes"><b>9</b></td><td data-l="Facturación con 2.890 €"><b>26.010 €</b></td></tr></tbody></table></div><p class="foot rv">Incluso con el 30 % de cierre faltarían unos 4.000 € para tu meta de 30.000 €. La segunda vía es la que permite superarla.</p></div></section>
+<section class="sec alt" id="vias"><div class="wrap"><div class="head rv"><div><div class="num">04 · Las dos vías</div><h2>Dos puertas de entrada, una misma mesa de cierre</h2></div><p>Cada vía tiene su origen, su ritmo y su responsable. Las dos terminan en el mismo sitio, una reunión bien preparada con un closer que solo se dedica a cerrar.</p></div><div class="tscroll rv"><table class="tbl"><thead><tr><th></th><th>Vía 1 · Los que agendan</th><th>Vía 2 · Los que comentan</th></tr></thead><tbody><tr><td data-l="">Quién es</td><td data-l="Vía 1 · Los que agendan">Ya ha decidido hablar contigo</td><td data-l="Vía 2 · Los que comentan">Ha mostrado interés, pero no ha dado el paso</td></tr><tr><td data-l="">De dónde sale</td><td data-l="Vía 1 · Los que agendan">Reservas en tu web, outbound y reuniones pasadas sin venta</td><td data-l="Vía 2 · Los que comentan">Comentarios, lead magnets, landing, conexiones y personas que interactúan</td></tr><tr><td data-l="">Quién la lleva</td><td data-l="Vía 1 · Los que agendan">Closer</td><td data-l="Vía 2 · Los que comentan">ARGOS y un SDR, que agenda para el closer</td></tr><tr><td data-l="">Qué hay que hacer</td><td data-l="Vía 1 · Los que agendan">Preparar, diagnosticar, cerrar y seguir</td><td data-l="Vía 2 · Los que comentan">Detectar, abrir conversación, cualificar y agendar</td></tr><tr><td data-l="">Objetivo</td><td data-l="Vía 1 · Los que agendan">Del 10 al 30 % de cierre</td><td data-l="Vía 2 · Los que comentan">De 12 a 32 reuniones nuevas al mes en el primer trimestre</td></tr><tr><td data-l="">Primer resultado</td><td data-l="Vía 1 · Los que agendan">En las primeras semanas, porque las reuniones ya existen</td><td data-l="Vía 2 · Los que comentan">Progresivo, crece con cada recurso que publicas</td></tr></tbody></table></div><h3 class="sub rv">La vía 2, tu propio principio aplicado a Prometei</h3><div class="two"><div class="rv"><p style="margin-top:0">Lo escribiste tú hace poco sobre LinkedIn. «Funciona como un sistema de señales.» También que conviene buscar la demanda donde ya existe y escribir con contexto, no con plantilla.</p><p>Es exactamente el concepto que te conté en la llamada, trasladado a tu canal. No proponemos sustituir ARGOS. Proponemos que cada pieza haga lo que mejor sabe hacer.</p></div><div><div class="tscroll rv"><table class="tbl"><thead><tr><th>Pieza</th><th>Su trabajo</th></tr></thead><tbody><tr><td data-l="Pieza">ARGOS</td><td data-l="Su trabajo">Detectar, ordenar por intención, recordar y no dejar a nadie en el limbo</td></tr><tr><td data-l="Pieza">SDR</td><td data-l="Su trabajo">Entrar cuando hay interés real, entender el caso y ganarse la reunión</td></tr><tr><td data-l="Pieza">Closer</td><td data-l="Su trabajo">Diagnosticar, incomodar cuando hace falta y cerrar</td></tr><tr><td data-l="Pieza">Closer Search</td><td data-l="Su trabajo">Dirigir a las personas y devolver a ARGOS lo aprendido</td></tr></tbody></table></div></div></div><div style="height:34px"></div><div class="tscroll rv"><table class="tbl"><thead><tr><th>Señal en LinkedIn</th><th>Qué nos dice</th><th>Prioridad</th><th>Primer paso</th></tr></thead><tbody><tr><td data-l="Señal en LinkedIn">Comenta la palabra del recurso</td><td data-l="Qué nos dice">Tiene el problema y lo reconoce en público</td><td data-l="Prioridad"><b>Alta</b></td><td data-l="Primer paso">Entregar el recurso y hacer una pregunta</td></tr><tr><td data-l="Señal en LinkedIn">Deja sus datos en la landing</td><td data-l="Qué nos dice">Acepta que sigáis hablando</td><td data-l="Prioridad"><b>Muy alta</b></td><td data-l="Primer paso">Contacto en menos de 24 horas</td></tr><tr><td data-l="Señal en LinkedIn">Visita tu perfil después de una publicación</td><td data-l="Qué nos dice">Está valorando quién eres</td><td data-l="Prioridad">Media</td><td data-l="Primer paso">Invitación personal si encaja con tu cliente</td></tr><tr><td data-l="Señal en LinkedIn">Acepta o envía una conexión</td><td data-l="Qué nos dice">Abre la puerta al mensaje directo</td><td data-l="Prioridad">Media</td><td data-l="Primer paso">Conversación breve, sin vender</td></tr><tr><td data-l="Señal en LinkedIn">Reacciona o comenta varias veces</td><td data-l="Qué nos dice">Te sigue de cerca</td><td data-l="Prioridad">Media</td><td data-l="Primer paso">Mensaje sobre el tema que le interesó</td></tr><tr><td data-l="Señal en LinkedIn">Responde a un mensaje tuyo</td><td data-l="Qué nos dice">Ya hay conversación abierta</td><td data-l="Prioridad"><b>Alta</b></td><td data-l="Primer paso">Cualificar y proponer reunión</td></tr></tbody></table></div><div class="flow rv" style="margin-top:28px"><div class="fl"><i>01</i><b>Detectar</b><span>ARGOS recoge comentarios, reacciones, conexiones y respuestas.</span></div><div class="fl"><i>02</i><b>Ordenar</b><span>Cargo, ticket, actividad y puntuación de la Radiografía. Primero, quien más encaja.</span></div><div class="fl"><i>03</i><b>Conversar</b><span>Una persona entra en el momento justo, con todo el contexto delante.</span></div><div class="fl"><i>04</i><b>Agendar</b><span>Cuando hay un problema real, reunión con el closer y ficha preparada.</span></div></div><h3 class="sub rv">La idea que pondríamos en marcha primero</h3><div class="money rv" style="margin-top:0"><b>Tu nota</b><p>La Radiografía ya da una puntuación sobre 100. Es la mejor pregunta de apertura posible. «¿Qué nota te ha salido y qué zona te ha sorprendido más?» Quien responde nos cuenta su problema con sus propias palabras, el SDR sabe a quién priorizar y el closer llega a la reunión con medio diagnóstico hecho.</p></div><h3 class="sub rv">Cada señal, su conversación</h3><p class="rv">Pulsa en cada señal para ver cómo empezaría el SDR y hacia dónde lleva la conversación.</p><div class="window rv"><div class="wbar"><i></i><i></i><i></i><span>Guía de conversación · Prometei · vista previa</span></div><div class="wtabs" id="wtabs" role="tablist"></div><div class="wbody"><div class="wmain" id="wmain" aria-live="polite"></div><div class="wside" id="wside"></div></div></div><p class="foot rv">Textos de ejemplo. Los definitivos se escriben con tu forma de hablar y los apruebas tú.</p><div class="money rv"><b>La llave</b><p>Las dos vías arrancan juntas, pero el volumen de la segunda sube solo cuando el cierre aguanta. Así ninguna reunión nueva se pierde por falta de preparación.</p></div></div></section>
+<section class="sec" id="oferta"><div class="wrap"><div class="head rv"><div><div class="num">05 · El closer que buscas</div><h2>Tu oferta de LinkedIn, respondida punto por punto</h2></div><p>Hemos leído el anuncio con el que buscas un closer de ventas top. Esto es lo que pides y cómo lo resolvemos nosotros.</p></div><div class="tscroll rv"><table class="tbl"><thead><tr><th>Lo que pides</th><th>Lo que te ofrecemos</th></tr></thead><tbody><tr><td data-l="Lo que pides">Experiencia demostrable cerrando ventas</td><td data-l="Lo que te ofrecemos">Trayectoria comprobada, entrevista y role play con un caso real de Prometei antes de que lo conozcas</td></tr><tr><td data-l="Lo que pides">Que viva en España</td><td data-l="Lo que te ofrecemos">Closer residente en España. Seleccionamos por experiencia y encaje</td></tr><tr><td data-l="Lo que pides">Ambición, responsabilidad y exigencia</td><td data-l="Lo que te ofrecemos">Cobra por resultado y trabaja con objetivos semanales y revisión de llamadas</td></tr><tr><td data-l="Lo que pides">Que no siga simplemente un guion</td><td data-l="Lo que te ofrecemos">Recibe una guía para entender al cliente y tomar decisiones, no un texto para recitar</td></tr><tr><td data-l="Lo que pides">Que escuche, detecte problemas e incomode</td><td data-l="Lo que te ofrecemos">Son los tres puntos que puntuamos en el role play. Quien solo cae bien no pasa</td></tr><tr><td data-l="Lo que pides">Que pueda construir y liderar un equipo</td><td data-l="Lo que te ofrecemos">La dirección está cubierta desde el primer día, y quien destaque puede crecer hasta liderar</td></tr></tbody></table></div><h3 class="sub rv">Dos formas de resolverlo</h3><div class="vs"><div class="rv"><h3>Contratar a una persona</h3><ul class="list"><li>Aciertas si encuentras al perfil completo, que cierre, forme, dirija y quiera ser socio.</li><li>Tú escribes el método, formas y revisas.</li><li>Si se va, vuelves a empezar.</li><li>Las reuniones perdidas mientras aprende las asumes tú.</li></ul></div><div class="warn rv"><h3>Incorporar un equipo dirigido</h3><ul class="list"><li>Cada función la hace quien mejor sabe hacerla.</li><li>El método queda escrito y mejora cada semana.</li><li>Si alguien no encaja, hay un finalista preparado.</li><li>Pagas cuando se vende.</li></ul></div></div><p class="rv" style="margin-top:28px">Nos contaste que te gusta estar cerca de las personas y que nunca has externalizado. Aquí entrevistas a los finalistas, decides quién entra y ves las cifras cada semana. Lo que dejas de hacer es la gestión diaria.</p></div></section>
+<section class="sec alt" id="equipo"><div class="wrap"><div class="head rv"><div><div class="num">06 · El equipo, dimensionado</div><h2>Arrancar con dos personas y crecer cuando el volumen lo pida</h2></div><p>Dimensionamos por carga real. Un closer puede atender bien unas 60 reuniones al mes con su seguimiento, y un SDR unos 800 contactos nuevos. Con esas referencias, este es tu equipo.</p></div><div class="tscroll rv"><table class="tbl"><thead><tr><th>Momento</th><th>Equipo</th><th>Vía 1</th><th>Vía 2</th><th>Cierre</th><th>Ventas</th><th>Facturación con 2.890 €</th></tr></thead><tbody><tr><td data-l="Momento"><b>Mes 1</b></td><td data-l="Equipo">1 closer y 1 SDR</td><td data-l="Vía 1">30 reuniones</td><td data-l="Vía 2">12 reuniones</td><td data-l="Cierre">20 %</td><td data-l="Ventas">8</td><td data-l="Facturación con 2.890 €">unos 24.300 €</td></tr><tr><td data-l="Momento"><b>Mes 2</b></td><td data-l="Equipo">1 closer y 1 SDR</td><td data-l="Vía 1">30 reuniones</td><td data-l="Vía 2">24 reuniones</td><td data-l="Cierre">25 %</td><td data-l="Ventas">13 a 14</td><td data-l="Facturación con 2.890 €">unos 39.000 €</td></tr><tr><td data-l="Momento"><b>Mes 3</b></td><td data-l="Equipo">Entra el segundo closer</td><td data-l="Vía 1">30 reuniones</td><td data-l="Vía 2">32 reuniones</td><td data-l="Cierre">30 %</td><td data-l="Ventas">18 a 19</td><td data-l="Facturación con 2.890 €">unos 53.800 €</td></tr><tr><td data-l="Momento"><b>Escala</b></td><td data-l="Equipo">2 closers y 2 SDR</td><td data-l="Vía 1">30 reuniones</td><td data-l="Vía 2">48 reuniones</td><td data-l="Cierre">30 %</td><td data-l="Ventas">23</td><td data-l="Facturación con 2.890 €">unos 67.600 €</td></tr></tbody></table></div><p class="foot rv">Escenario de trabajo, no un resultado garantizado. La vía 2 parte de 300 contactos el primer mes, 600 el segundo, 800 el tercero y 1.200 en la escala. Suponemos que un 5 % acepta reunión y que asiste el 80 %. Los meses cuentan desde que el equipo empieza a atender.</p><h3 class="sub rv">Tu primer trimestre, en dos escenarios</h3><div class="kpis rv"><div class="kpi"><b>26.010 €</b><span>seguir igual, con 3 ventas al mes de 2.890 €</span></div><div class="kpi"><b>117.000 €</b><span>con las dos vías, si se cumple el plan de los tres meses</span></div><div class="kpi"><b>9</b><span>ventas en tres meses siguiendo igual</span></div><div class="kpi"><b>40</b><span>ventas en tres meses con las dos vías</span></div></div><p class="foot rv">Comparación hecha con las mismas hipótesis de la tabla. La ajustaremos con tus respuestas y con los datos del primer mes.</p><h3 class="sub rv">Cuándo entra cada persona</h3><div class="tscroll rv"><table class="tbl"><thead><tr><th>Perfil</th><th>Entra cuando</th><th>Para qué</th></tr></thead><tbody><tr><td data-l="Perfil">Closer</td><td data-l="Entra cuando">En el arranque</td><td data-l="Para qué">Llevar las 30 reuniones y recuperar las que no compraron</td></tr><tr><td data-l="Perfil">SDR</td><td data-l="Entra cuando">En el arranque, con volumen controlado</td><td data-l="Para qué">Abrir la vía 2 con quienes ya dejaron sus datos</td></tr><tr><td data-l="Perfil">Finalista en reserva</td><td data-l="Entra cuando">En el arranque, sin coste para Prometei</td><td data-l="Para qué">Conoce el proyecto y puede entrar si alguien no encaja</td></tr><tr><td data-l="Perfil">Segundo closer</td><td data-l="Entra cuando">Al pasar de 60 reuniones al mes</td><td data-l="Para qué">Mantener la calidad y no depender de una sola persona</td></tr><tr><td data-l="Perfil">Segundo SDR</td><td data-l="Entra cuando">Al pasar de 800 contactos nuevos al mes</td><td data-l="Para qué">Atender más recursos y más señales</td></tr><tr><td data-l="Perfil">Responsable de equipo</td><td data-l="Entra cuando">Con tres personas o más y resultados estables</td><td data-l="Para qué">Puede salir del propio equipo, la figura que buscabas</td></tr></tbody></table></div><div class="money rv"><b>Un matiz</b><p>Tu plan era esperar al 30 % de cierre para sumar un SDR. Nosotros lo pondríamos desde el principio, con poco volumen. ARGOS ya le da el trabajo ordenado, a ti no te cuesta nada hasta que vende y la vía 2 necesita semanas para madurar.</p></div><h3 class="sub rv">El perfil que buscaríamos</h3><div class="grid"><div class="card rv"><span class="big">B2B</span><h3>Closer consultivo</h3><p>Experiencia vendiendo servicios o software a empresas y profesionales, con importes similares a los vuestros. Entiende LinkedIn y cómo se capta un cliente B2B.</p></div><div class="card rv"><span class="big">SDR</span><h3>Criterio con la IA</h3><p>Trabaja cómodo junto a ARGOS, escribe bien y distingue a quien solo quiere el recurso de quien necesita vender.</p></div><div class="card rv"><span class="big">8+</span><h3>Encaje alto</h3><p>Solo te presentamos perfiles con una coincidencia de 8 o más sobre 10. Antes estudian el proyecto y nos confirman que lo pueden defender.</p></div><div class="card rv"><span class="big">Tú</span><h3>Decides quién entra</h3><p>Entrevistas a los finalistas y eliges. Si a ti no te transmite, no entra.</p></div></div></div></section>
+<section class="sec" id="numeros"><div class="wrap"><div class="head rv"><div><div class="num">07 · Dimensiona tu equipo</div><h2>Mueve las cifras y mira qué equipo necesitas</h2></div><p>Elige un momento o ajusta cada valor. El equipo necesario se calcula con las mismas referencias, 60 reuniones por closer y 800 contactos por SDR al mes.</p></div><div class="mix rv" style="margin:0 0 28px"><button type="button" data-f="30,0,10,2890">Hoy</button><button type="button" data-f="30,300,20,2890">Mes 1</button><button type="button" data-f="30,600,25,2890">Mes 2</button><button type="button" data-f="30,800,30,2890">Mes 3</button><button type="button" data-f="30,1200,30,2890">Escala</button></div><div class="calc rv"><div class="sl"><div><label for="c1">Vía 1, reuniones que ya generas al mes <b id="v1"></b></label><input type="range" id="c1" min="10" max="100" step="1" value="30"></div><div><label for="c2">Vía 2, contactos que trabaja el SDR al mes <b id="v2"></b></label><input type="range" id="c2" min="0" max="2400" step="50" value="300"></div><div><label for="c3">Cierre sobre las reuniones <b id="v3"></b></label><input type="range" id="c3" min="5" max="40" step="1" value="20"></div><div><label for="c4">Importe medio por venta <b id="v4"></b></label><input type="range" id="c4" min="1445" max="6000" step="5" value="2890"></div></div><div class="res" aria-live="polite"><div><span>Reuniones totales al mes</span><b id="r1"></b></div><div><span>Ventas al mes</span><b id="r2"></b></div><div class="hl"><span>Facturación al mes</span><b id="r3"></b></div><div><span>Comisión, del 15 al 18 %</span><b id="r4" style="font-size:clamp(22px,2.4vw,30px)"></b></div><div><span>Equipo necesario</span><b id="r5" style="font-size:clamp(22px,2.4vw,30px)"></b></div></div></div><p class="foot rv">Es un escenario para decidir con criterio, no una promesa. Los contactos del SDR se convierten en reuniones con un 5 % de aceptación y un 80 % de asistencia.</p></div></section>
+<section class="sec alt" id="sistema"><div class="wrap"><div class="head rv"><div><div class="num">08 · La mesa de cierre</div><h2>Una reunión preparada, un closer descansado y un seguimiento que no se olvida</h2></div><p>Da igual por qué vía llegue la persona. A partir de la agenda, todo el mundo recibe el mismo trato.</p></div><div class="tscroll rv"><table class="tbl"><thead><tr><th>Momento</th><th>Qué hace el equipo</th></tr></thead><tbody><tr><td data-l="Momento">Antes de la reunión</td><td data-l="Qué hace el equipo">Confirmación, recordatorio y ficha completa, con su ticket y si ya factura, que tu formulario de reserva ya pregunta, y su nota de la Radiografía</td></tr><tr><td data-l="Momento">Durante</td><td data-l="Qué hace el equipo">Diagnóstico con sus propias cifras y una sola recomendación, formación o servicio completo</td></tr><tr><td data-l="Momento">Si compra</td><td data-l="Qué hace el equipo">Forma de pago, fecha de inicio y entrega ordenada a Marcos y a ti</td></tr><tr><td data-l="Momento">Si no compra</td><td data-l="Qué hace el equipo">Motivo registrado y seguimiento con una razón nueva, nunca un simple recordatorio</td></tr><tr><td data-l="Momento">Cuando ya es cliente de la formación</td><td data-l="Qué hace el equipo">Revisión de avances y paso al servicio completo si le conviene</td></tr></tbody></table></div><h3 class="sub rv">La reunión de venta, en cinco fases</h3><div class="tl rv"><div><i>5 min</i><b>Marco</b><p>Para qué es la auditoría y qué se decide al final.</p></div><div><i>15 min</i><b>Diagnóstico</b><p>Cómo consigue clientes hoy, qué vale cada uno y dónde se le escapan en LinkedIn.</p></div><div><i>5 min</i><b>Consecuencia</b><p>Qué supone seguir igual, con sus propias cifras.</p></div><div><i>10 min</i><b>Propuesta</b><p>Qué parte del método necesita y por qué esa opción.</p></div><div><i>10 min</i><b>Decisión</b><p>Dudas, forma de pago y fecha de inicio, o una fecha concreta de seguimiento.</p></div></div><h3 class="sub rv">Las dudas que ya respondes en tu web, convertidas en cierre</h3><div class="tscroll rv"><table class="tbl"><thead><tr><th>Lo que dice el cliente</th><th>Cómo lo trabaja el closer</th></tr></thead><tbody><tr><td data-l="Lo que dice el cliente">No tengo tiempo</td><td data-l="Cómo lo trabaja el closer">Compara los 90 minutos semanales de APOLO con las horas que hoy dedica a captar</td></tr><tr><td data-l="Lo que dice el cliente">Ya lo probé y no funcionó</td><td data-l="Cómo lo trabaja el closer">Pregunta qué midió. Casi siempre fueron publicaciones, no reuniones</td></tr><tr><td data-l="Lo que dice el cliente">No quiero exponerme</td><td data-l="Cómo lo trabaja el closer">Separa mostrar criterio de contar la vida privada</td></tr><tr><td data-l="Lo que dice el cliente">Puedo hacerlo yo con tus recursos gratis</td><td data-l="Cómo lo trabaja el closer">Reconoce que sí y calcula con él cuánto tardaría y cuánto vale ese tiempo</td></tr><tr><td data-l="Lo que dice el cliente">Me lo tengo que pensar</td><td data-l="Cómo lo trabaja el closer">Busca qué falta por resolver y cierra una fecha, no un «ya te diré»</td></tr></tbody></table></div><h3 class="sub rv">Cuidar tu cuenta de LinkedIn</h3><p class="rv">Tu cuenta es el activo principal de Prometei y conviene no ponerla en riesgo. LinkedIn limita la automatización, así que definiremos con Marcos qué hace ARGOS, qué hace una persona y desde qué perfil se escribe. También revisaremos cómo se informa al contacto cuando le responde un agente y cuando sus datos se van a usar para llamarle.</p></div></section>
+<section class="sec" id="direccion"><div class="wrap"><div class="head rv"><div><div class="num">09 · La dirección de Closer Search</div><h2>Tu departamento comercial, dirigido cada semana</h2></div><p>David Martínez-Bayer, CEO y Fundador de Closer Search, asume la dirección comercial de Prometei. El equipo nos reporta a nosotros y nosotros te reportamos a ti, con un solo interlocutor.</p></div><div class="week rv"><div><i>Lunes</i><b>Cifras</b><span>Reuniones, asistencia, ventas e importe medio de la semana anterior.</span></div><div><i>Martes</i><b>Escucha</b><span>Revisión de llamadas y de las objeciones que más se repiten.</span></div><div><i>Miércoles</i><b>Entrenamiento</b><span>Role play sobre lo que ha fallado esa semana.</span></div><div><i>Jueves</i><b>Operaciones</b><span>Repaso de cada venta abierta y su siguiente paso.</span></div><div><i>Viernes</i><b>Informe para ti</b><span>Qué ha pasado, por qué y qué cambiamos. También ideas para tu contenido, sacadas de las objeciones reales.</span></div></div><h3 class="sub rv">Qué medimos y cuándo actuamos</h3><div class="tscroll rv"><table class="tbl"><thead><tr><th>Indicador</th><th>Referencia</th><th>Si no se cumple</th></tr></thead><tbody><tr><td data-l="Indicador">Asistencia a la reunión</td><td data-l="Referencia">80 %</td><td data-l="Si no se cumple">Se revisan confirmación, recordatorios y cualificación</td></tr><tr><td data-l="Indicador">Cierre del closer</td><td data-l="Referencia">20 % en el primer mes, 30 % como objetivo del trimestre</td><td data-l="Si no se cumple">Escucha de llamadas, role play y acompañamiento</td></tr><tr><td data-l="Indicador">Importe medio</td><td data-l="Referencia">2.890 €</td><td data-l="Si no se cumple">Se revisa si se está ofreciendo la formación demasiado pronto</td></tr><tr><td data-l="Indicador">Contacto del SDR</td><td data-l="Referencia">Menos de 24 horas</td><td data-l="Si no se cumple">Se reorganizan turnos o volumen</td></tr><tr><td data-l="Indicador">Motivo de cada «no»</td><td data-l="Referencia">Registrado en todas las reuniones</td><td data-l="Si no se cumple">Se lleva a la guía, a la oferta o a tu contenido</td></tr></tbody></table></div><h3 class="sub rv">Si una persona no funciona</h3><div class="flow rv"><div class="fl"><i>01</i><b>Lo vemos pronto</b><span>Revisamos a las 10 reuniones, sin esperar a fin de mes.</span></div><div class="fl"><i>02</i><b>Ayudamos</b><span>Dos rondas de apoyo con objetivos concretos.</span></div><div class="fl"><i>03</i><b>Preparamos relevo</b><span>En paralelo, el finalista en reserva actualiza el proyecto.</span></div><div class="fl"><i>04</i><b>Sustituimos</b><span>Lo entrevistas y entra con la guía ya escrita.</span></div></div><p class="rv">Nos dijiste que tu mayor temor es entregar 60 reuniones a alguien que no cierre ninguna. Con este control, el problema se detecta en las primeras 10 y las reuniones se reparten mientras se corrige.</p><h3 class="sub rv">Quién hace qué</h3><div class="tscroll rv"><table class="tbl"><thead><tr><th>Quién</th><th>Qué hace</th><th>Qué no tiene que hacer</th></tr></thead><tbody><tr><td data-l="Quién">Albert</td><td data-l="Qué hace">Contenido, producto, entrevista final y decisiones sobre oferta y precio</td><td data-l="Qué no tiene que hacer">Seleccionar, formar ni perseguir al equipo</td></tr><tr><td data-l="Quién">Marcos</td><td data-l="Qué hace">Plataforma, ARGOS, implantación y accesos</td><td data-l="Qué no tiene que hacer">Atender consultas comerciales</td></tr><tr><td data-l="Quién">Closer</td><td data-l="Qué hace">Reuniones, seguimiento, cobro según vuestras condiciones y registro</td><td data-l="Qué no tiene que hacer">Cambiar precios ni prometer resultados</td></tr><tr><td data-l="Quién">SDR</td><td data-l="Qué hace">Primer contacto, cualificación y agenda</td><td data-l="Qué no tiene que hacer">Negociar ni explicar el precio en detalle</td></tr><tr><td data-l="Quién">Closer Search</td><td data-l="Qué hace">Proyecto, guía, selección, formación, dirección, informes y sustituciones</td><td data-l="Qué no tiene que hacer">Intervenir en vuestro método o producto</td></tr></tbody></table></div></div></section>
+<section class="sec alt" id="plan"><div class="wrap"><div class="head rv"><div><div class="num">10 · Plan de 90 días</div><h2>De tu visto bueno a un equipo que funciona</h2></div><p>Los plazos cuentan desde que apruebas el proyecto. Con las fiestas de por medio, fijaríamos juntos la fecha de arranque.</p></div><div class="tl rv"><div><i>Semana 1</i><b>Ajuste y proyecto escrito</b><p>Respuestas del cuestionario, escucha de tus llamadas, revisión de ARGOS con Marcos y primera versión de la guía.</p></div><div><i>Semana 2</i><b>Selección</b><p>Cruce con nuestra base de talento, entrevistas, role play y finalistas para que elijas a tu closer y a tu SDR.</p></div><div><i>Semana 3</i><b>Se abren las dos vías</b><p>El closer empieza con acompañamiento. El SDR abre conversación con los contactos más recientes.</p></div><div><i>Semanas 4 a 7</i><b>Cierre estable</b><p>El closer asume todas las reuniones, con un 20 % como objetivo de trabajo. La vía 2 crece poco a poco.</p></div><div><i>Semanas 8 a 12</i><b>Volumen</b><p>Si el cierre aguanta, el SDR trabaja a pleno ritmo y preparamos al segundo closer.</p></div><div><i>Día 90</i><b>Decisión con datos</b><p>Revisamos juntos cifras reales, comisión y equipo para la siguiente fase.</p></div></div></div></section>
+<section class="sec" id="mejoras"><div class="wrap"><div class="head rv"><div><div class="num">11 · Cinco mejoras para esta semana</div><h2>Puedes aplicarlas hoy, trabajes o no con nosotros</h2></div><p>Son detalles que hemos encontrado al recorrer tu embudo como un cliente. Son pequeños y todos afectan a reuniones que ya estás generando.</p></div><ol class="qs rv" style="margin:0;padding:0"><li><b>Recoge el resultado de la Radiografía</b>Deja que se use sin registro, pero al mostrar la nota ofrece enviar el plan por correo o comentarlo. Quien acepta es tu contacto más caliente.</li><li><b>Enseña un cliente, no solo tu cuenta</b>En tu web la prueba principal eres tú. Un solo caso de cliente, con su permiso, responde a la duda de si también funciona para otros.</li><li><b>Unifica la llamada</b>Tu perfil habla de 15 minutos y la reserva es de 60. Quien espera una charla corta puede no reservar o llegar sin tiempo.</li><li><b>Actualiza tu mejor dato</b>La web habla de más de 27.000 seguidores y ya has pasado de 34.000.</li><li><b>Añade la información legal</b>No hemos encontrado política de privacidad ni aviso legal en la web, y en la reserva pides teléfono y correo. Es rápido de resolver y da confianza a una empresa.</li></ol><p class="foot rv">Revisado el 17 de diciembre de 2026 en prometei.io, en tu página de reserva y en tu perfil público de LinkedIn.</p></div></section>
+<section class="sec alt" id="condiciones"><div class="wrap"><div class="head rv"><div><div class="num">12 · Condiciones</div><h2>Solo cobramos cuando el equipo vende</h2></div><p>Una única comisión cubre todo el trabajo de Closer Search y también la del equipo. No hay cuota fija ni pago por adelantado.</p></div><div class="two"><div class="rv"><p style="margin-top:0">La comisión se sitúa entre el 15 y el 18 % de la base imponible de cada venta cerrada por el equipo, según el importe medio. En una venta de 2.890 € serían entre 433 y 520 €.</p><p>El porcentaje definitivo lo fijamos después del cuestionario, junto con su aplicación a las ampliaciones de servicio y a las cuotas del SaaS. Todo queda en contrato antes de empezar.</p></div><div class="rv"><ul class="list"><li>Proyecto escrito y guía de ventas.</li><li>Selección, formación y sustitución del equipo.</li><li>Dirección comercial e informe semanal.</li><li>Comisión de closers y SDR.</li></ul></div></div><div class="money rv"><b>Sobre el socio</b><p>Buscabas a alguien que acabara siendo socio. Closer Search puede cubrir esa función como partner comercial desde el primer día. Si más adelante quieres plantear una participación, lo hablaríamos aparte y con resultados delante.</p></div></div></section>
+<section class="sec" id="confirmar"><div class="wrap"><div class="head rv"><div><div class="num">13 · Lo que falta por confirmar</div><h2>Las respuestas que cambiarían este dimensionado</h2></div><p>Este proyecto está hecho con nuestra llamada y con lo que has publicado. Hay datos que pueden ampliar el equipo, reducirlo o cambiar los plazos.</p></div><div class="tscroll rv"><table class="tbl"><thead><tr><th>Dato</th><th>Por qué importa</th><th>Qué cambiaría</th></tr></thead><tbody><tr><td data-l="Dato">Cuántas implantaciones podéis asumir</td><td data-l="Por qué importa">Con 13 o 14 ventas al mes, dos personas pueden quedarse cortas</td><td data-l="Qué cambiaría">Cuánto volumen abrir</td></tr><tr><td data-l="Dato">Importe medio real y precios vigentes</td><td data-l="Por qué importa">Marca la facturación y la comisión</td><td data-l="Qué cambiaría">Objetivo de ventas y porcentaje</td></tr><tr><td data-l="Dato">Reuniones agendadas y celebradas</td><td data-l="Por qué importa">Las 30 pueden ser unas u otras</td><td data-l="Qué cambiaría">Carga del closer</td></tr><tr><td data-l="Dato">Personas distintas que piden recurso al mes</td><td data-l="Por qué importa">Los comentarios públicos incluyen respuestas y repetidos</td><td data-l="Qué cambiaría">El ritmo de la vía 2</td></tr><tr><td data-l="Dato">Qué hace hoy ARGOS y qué dejas para ti</td><td data-l="Por qué importa">Evita duplicar trabajo entre el agente y el SDR</td><td data-l="Qué cambiaría">Las tareas del SDR</td></tr><tr><td data-l="Dato">Cómo se cobra el SaaS</td><td data-l="Por qué importa">Una cuota mensual cambia el valor de cada cliente</td><td data-l="Qué cambiaría">Comisión y prioridades</td></tr><tr><td data-l="Dato">Qué esperas de un socio</td><td data-l="Por qué importa">No es lo mismo dirigir ventas que entrar en la empresa</td><td data-l="Qué cambiaría">El tipo de acuerdo</td></tr></tbody></table></div></div></section>
+<section class="sec alt" id="despues"><div class="wrap"><div class="head rv"><div><div class="num">14 · Lo que viene después</div><h2>Una tercera puerta, el cierre para tus propios clientes</h2></div><p>Prometei consigue reuniones para sus clientes, y después ellos las cierran solos. Nos comentaste que estabais preparando un servicio para ayudarles en esa parte.</p></div><div class="two"><div class="rv"><p style="margin-top:0">Cuando tu equipo funcione, podemos ofrecer a tus clientes lo mismo que hacemos contigo. Tú les das el sistema que genera reuniones y Closer Search pone a las personas que las cierran.</p></div><div class="rv"><ul class="list"><li>Una oferta más completa, de la reunión a la venta.</li><li>Clientes con más resultados, que renuevan y recomiendan.</li><li>Una nueva fuente de ingresos sin ampliar tu plantilla.</li></ul></div></div><p class="foot rv">Es una idea para más adelante. No forma parte de esta propuesta ni cambia sus condiciones.</p></div></section>
+<section class="final" id="siguiente"><div class="wrap"><div class="eyebrow rv">15 · El siguiente paso</div><h2 class="rv">La atención ya es tuya, vamos a por los clientes</h2>
+<p class="rv">Te hemos preparado un cuestionario breve, de unos 10 minutos. Con tus respuestas revisamos las cifras, ajustamos el tamaño del equipo y fijamos la comisión y la fecha de arranque. Si algún dato no lo tienes, una aproximación es suficiente.</p>
+<p class="rv" style="margin-top:20px">Si prefieres decidir antes, este proyecto ya te sirve para ver cómo trabajaríamos. El cuestionario lo afina, no es una condición.</p>
+<a class="btn rv" href="cuestionario.html">Responder el cuestionario <span aria-hidden="true">→</span></a> <a class="btn ghost rv" href="https://wa.me/34663347696?text=Hola%2C%20David.%20Soy%20Albert%2C%20de%20Prometei.%20He%20le%C3%ADdo%20el%20proyecto." target="_blank" rel="noopener">Escribir a David por WhatsApp</a></div></section><footer class="sign"><div class="wrap">
+<div><div class="n">David Martínez-Bayer</div><div class="r">CEO y Fundador de Closer Search</div></div>
+<div class="r" style="text-align:right"><a href="https://www.closersearch.com">www.closersearch.com</a><br>david@closersearch.com · +34 663 347 696</div>
+</div></footer><script>(function(){
+var d=document,nav=d.getElementById('nav'),bar=d.getElementById('bar');
+function sc(){var h=d.documentElement,y=h.scrollTop,m=h.scrollHeight-h.clientHeight;nav.classList.toggle('on',y>30);bar.style.width=(m>0?y/m*100:0)+'%';
+var cur='';d.querySelectorAll('section[id]').forEach(function(s){if(s.getBoundingClientRect().top<140)cur=s.id});
+d.querySelectorAll('.links a').forEach(function(a){a.classList.toggle('act',a.getAttribute('href')==='#'+cur)})}
+addEventListener('scroll',sc,{passive:true});sc();
+var red=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function count(el){var n=+el.dataset.n,dot=el.dataset.f==='dot',t0=null;if(red)return;
+function f(ts){if(!t0)t0=ts;var p=Math.min(1,(ts-t0)/1400),v=Math.round(n*(1-Math.pow(1-p,3)));el.textContent=dot?v.toLocaleString('es-ES'):v;if(p<1)requestAnimationFrame(f)}requestAnimationFrame(f)}
+if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');e.target.querySelectorAll('[data-n]').forEach(count);io.unobserve(e.target)}})},{threshold:.12,rootMargin:'0px 0px -40px 0px'});
+d.querySelectorAll('.rv').forEach(function(el){io.observe(el)})}else d.querySelectorAll('.rv').forEach(function(el){el.classList.add('in')});
+var T=[
+['Hace la Radiografía','Comenta o usa la herramienta','«Hola, [Nombre]. ¿Qué nota te ha salido en la Radiografía? Si me dices la zona con menos puntos, te cuento qué arreglaría primero.»',['Nota baja y tiene clientes, se cualifica','Nota alta, pero no le llegan reuniones','No la ha terminado, se le ayuda'],'Tu Radiografía de 12 zonas'],
+['Pide otro recurso','Escribe la palabra clave en tu publicación','«Aquí lo tienes, [Nombre]. Por curiosidad, ¿lo quieres montar tú o buscas que alguien lo deje funcionando en tu empresa?»',['Quiere montarlo, formación','Quiere delegarlo, servicio completo','Solo curiosidad, se le deja contenido'],'ARGOS y agente outbound'],
+['Deja sus datos','Rellena la landing','«Hola, [Nombre]. Soy [Nombre], del equipo de Prometei. ¿Has podido mirar el recurso? Me gustaría saber qué parte de LinkedIn te cuesta más ahora mismo.»',['Me falta tiempo','No sé qué publicar','Publico, pero no me llegan clientes'],'Los datos de la landing'],
+['Nueva conexión','Acepta la invitación','«Gracias por conectar, [Nombre]. He visto que diriges [empresa]. ¿LinkedIn os trae clientes hoy o lo usáis más como escaparate?»',['Trae clientes, se pregunta cuántos','Es un escaparate, se explora el motivo','Solo quería conectar, se deja la puerta abierta'],'Su perfil y su actividad'],
+['Interactúa a menudo','Reacciona o comenta varias veces','«Hola, [Nombre]. Me ha gustado tu comentario sobre [tema]. ¿Es algo que os está pasando en la empresa?»',['Sí, y quiere resolverlo','Le interesa el tema','No es su caso'],'Tus publicaciones'],
+['Reservó y no vino','Faltó a la reunión','«Hola, [Nombre]. Te esperábamos hoy. Si sigue siendo buen momento, tengo estos dos huecos. ¿Cuál te va mejor?»',['Elige hueco','Pide otra fecha','Ya no le interesa, se registra el motivo'],'Tu agenda'],
+['Lista para agendar','Cuando hay encaje','«Por lo que me cuentas, tiene sentido que lo veamos con calma. En la reunión miramos tu caso y sales con los pasos claros. ¿Te va mejor mañana o el jueves?»',['Fecha confirmada','Contenido previo enviado','Ficha lista para el closer'],'La agenda del closer']];
+var tb=d.getElementById('wtabs'),mn=d.getElementById('wmain'),sd=d.getElementById('wside');if(!tb)return;
+function esc(s){return s.replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function show(i){tb.innerHTML=T.map(function(x,j){return '<button type="button" role="tab" aria-selected="'+(j===i)+'" class="'+(j===i?'on':'')+'" data-i="'+j+'">'+esc(x[0])+'</button>'}).join('');
+var x=T[i];mn.innerHTML='<div class="lbl">'+esc(x[1])+'</div><h4>'+esc(x[2])+'</h4><div class="ans">'+x[3].map(function(a){return '<span>'+esc(a)+'</span>'}).join('')+'</div><div class="src">Se construye con · '+esc(x[4])+'</div>';
+sd.innerHTML='<b>Contacto</b>[Nombre]<b>Qué se apunta</b>Negocio, cliente ideal y qué ha probado<b>Nunca</b>Precio por mensaje ni promesas<b>Siguiente paso</b>Según la conversación'}
+tb.addEventListener('click',function(e){var b=e.target.closest('[data-i]');if(b)show(+b.dataset.i)});
+show(0);
+
+var c=[1,2,3,4].map(function(i){return d.getElementById('c'+i)}),$=function(i){return d.getElementById(i)},fm=function(n){return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g,'.')};
+function calc(){var R=+c[0].value,L=+c[1].value,C=+c[2].value/100,P=+c[3].value,t=R+L*0.05*0.8,v=t*C,f=v*P,k=Math.max(1,Math.ceil(t/60)),z=Math.ceil(L/800);
+$('v1').textContent=R;$('v2').textContent=fm(L);$('v3').textContent=c[2].value+' %';$('v4').textContent=fm(P)+' €';
+$('r1').textContent=fm(t);$('r2').textContent=v.toFixed(1).replace('.',',').replace(',0','');$('r3').textContent=fm(f)+' €';$('r4').textContent=fm(f*.15)+' a '+fm(f*.18)+' €';$('r5').textContent=k+(k>1?' closers':' closer')+(z?' y '+z+' SDR':'')}
+c.forEach(function(x){x.addEventListener('input',calc)});d.querySelectorAll('[data-f]').forEach(function(b){b.addEventListener('click',function(){b.dataset.f.split(',').forEach(function(x,i){c[i].value=x});calc()})});calc();
 })();
 </script>
-<!-- /CS-PROTECT -->
-</body></html>
+<script>(function(){
+var d=document;
+var bg=d.getElementById('burger'),L=d.getElementById('links');
+if(bg){bg.addEventListener('click',function(){var o=L.classList.toggle('open');bg.setAttribute('aria-expanded',o)})}
+var secs=[].slice.call(d.querySelectorAll('section.sec')).filter(function(s){return s.querySelector(':scope>.wrap>.head')});
+secs.forEach(function(s,i){var w=s.querySelector(':scope>.wrap'),h=w.querySelector(':scope>.head'),b=d.createElement('div');b.className='body';
+while(h.nextSibling)b.appendChild(h.nextSibling);w.appendChild(b);
+var t=d.createElement('span');t.className='tg';t.textContent='+';t.setAttribute('aria-hidden','true');h.appendChild(t);
+h.setAttribute('role','button');h.setAttribute('tabindex','0');h.setAttribute('aria-expanded','false');s.classList.add('fold');
+function tog(){var o=s.classList.toggle('open');h.setAttribute('aria-expanded',o);if(o)s.querySelectorAll('.rv').forEach(function(r){r.classList.add('in')})}
+s._tog=tog;h.addEventListener('click',tog);h.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();tog()}});
+if(i===0)tog()});
+function openGo(id,sub){var s=d.getElementById(id);if(!s)return;if(s.classList.contains('fold')&&!s.classList.contains('open'))s._tog();var t=sub?d.getElementById(sub):s;setTimeout(function(){(t||s).scrollIntoView({behavior:'smooth'})},30)}
+d.addEventListener('click',function(e){var a=e.target.closest('a[href^="#"]');if(!a)return;var id=a.getAttribute('href').slice(1);if(!id||!d.getElementById(id))return;e.preventDefault();
+d.querySelectorAll('.ndd.open').forEach(function(x){x.classList.remove('open')});if(L)L.classList.remove('open');openGo(id,a.dataset.go);try{history.replaceState(null,'','#'+id)}catch(x){}});
+d.querySelectorAll('.ndd').forEach(function(n){n.querySelector('.ndd-b').addEventListener('click',function(e){e.stopPropagation();var o=n.classList.contains('open');d.querySelectorAll('.ndd.open').forEach(function(x){x.classList.remove('open')});if(!o)n.classList.add('open')})});
+d.addEventListener('click',function(e){if(!e.target.closest('.ndd'))d.querySelectorAll('.ndd.open').forEach(function(x){x.classList.remove('open')})});
+var hero=d.querySelector('.hero .wrap>div');if(hero){var c=d.createElement('div');c.className='btns';c.innerHTML='<a class="btn s" href="#resumen">Empezar a leer</a><button class="btn ghost s" type="button">Abrir todas las secciones</button><button class="btn ghost s" type="button">Cerrar todas</button>';hero.appendChild(c);
+var bs=c.querySelectorAll('button');bs[0].onclick=function(){secs.forEach(function(s){if(!s.classList.contains('open'))s._tog()})};bs[1].onclick=function(){secs.forEach(function(s){if(s.classList.contains('open'))s._tog()})}}
+if(location.hash){var id=location.hash.slice(1);if(d.getElementById(id))openGo(id)}
+})();</script>
+<script>(function(){var d=document,b=d.body;
+var who='Closer Search · Confidencial · Preparado para Prometei · Albert Gonzalez';
+function pad(n){return(n<10?'0':'')+n}var t=new Date(),stamp=pad(t.getDate())+'/'+pad(t.getMonth()+1)+'/'+t.getFullYear()+' '+pad(t.getHours())+':'+pad(t.getMinutes());
+var txt=(who+' · '+stamp).replace(/&/g,'&amp;').replace(/</g,'&lt;');
+var svg='<svg xmlns="http://www.w3.org/2000/svg" width="900" height="360"><text x="30" y="200" transform="rotate(-22 450 180)" font-family="Georgia,serif" font-size="16" letter-spacing="2" fill="#C9A84C" fill-opacity="0.085">'+txt+'</text></svg>';
+var w=d.createElement('div');w.className='wm';w.setAttribute('aria-hidden','true');w.style.backgroundImage='url("data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg)+'")';b.appendChild(w);
+var sh=d.createElement('div');sh.className='shield';sh.setAttribute('aria-hidden','true');sh.innerHTML='<span>Closer Search · Documento confidencial</span>';b.appendChild(sh);
+function cover(){b.classList.add('hid')}function uncover(){b.classList.remove('hid')}
+function wipe(){try{navigator.clipboard&&navigator.clipboard.writeText('Documento confidencial de Closer Search').catch(function(){})}catch(e){}}
+['copy','cut','contextmenu','dragstart','selectstart'].forEach(function(e){d.addEventListener(e,function(x){if(!(x.target.closest&&x.target.closest('input,textarea'))){x.preventDefault();if(e==='copy'||e==='cut'){try{x.clipboardData.setData('text/plain','Documento confidencial de Closer Search')}catch(z){}}}})});
+d.addEventListener('keydown',function(e){var k=(e.key||'').toLowerCase(),m=e.ctrlKey||e.metaKey;
+if(k==='printscreen'||k==='snapshot'){cover();wipe();setTimeout(uncover,1500)}
+if(k==='f12'||(m&&['c','p','s','u','a','x'].indexOf(k)>-1)||(m&&e.shiftKey&&['i','j','c','k','s','3','4','5'].indexOf(k)>-1)){e.preventDefault();e.stopPropagation()}},true);
+d.addEventListener('keyup',function(e){var k=(e.key||'').toLowerCase();if(k==='printscreen'||k==='snapshot'){cover();wipe();setTimeout(uncover,1500)}},true);
+addEventListener('blur',cover);addEventListener('focus',uncover);
+d.addEventListener('visibilitychange',function(){d.hidden?cover():uncover()});
+addEventListener('beforeprint',cover);addEventListener('afterprint',uncover);
+})();</script>
+</body>
+</html>
